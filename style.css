@@ -115,3 +115,17 @@ input[type="number"]{
 #inputForm button{
     margin-top: 10px;
 }
+
+
+.book-card{
+    color: white;
+    background-color: black;
+    padding: 10px;
+    margin: 10px;
+    width: 200px;
+    height: 300px;
+}
+
+#container .book-card.read{
+    background-color: rgba(136, 27, 27, 0.63);
+}
