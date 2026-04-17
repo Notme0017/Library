@@ -1,24 +1,5 @@
 const myLibrary = [];
 
-// function Book(title, author, pages, hasRead, id)
-// {
-//     if(!new.target)
-//     {
-//         throw Error("Use new keyword to create elements");
-//     }
-//     this.title = title;
-//     this.author = author;
-//     this.pages = pages;
-//     this.hasRead = hasRead;
-//     this.id = id;
-
-//     const Read = (hasRead) =>{
-//         if(hasRead) return "has been read."
-//         else return "has not been read."
-//     }
-    
-// }
-
 class Book {
     constructor(title, author,pages, hasRead, id){
         this.title = title;
@@ -148,9 +129,33 @@ function createAndShowFormDialog()
     dialog.appendChild(form);
     document.body.appendChild(dialog);
 
+    const titleInput = form.querySelector("#title");
+    const authorInput = form.querySelector("#author");
+    const pagesInput = form.querySelector("#pages");
+
+    titleInput.addEventListener("input", validateTitle);
+    authorInput.addEventListener("input", validateAuthor);
+    pagesInput.addEventListener("input", validatePages);
+
     const closeButton = form.querySelector('#close-btn');
     closeButton.addEventListener('click', () => {
         dialog.close();
+    })
+
+    
+    form.addEventListener("submit", function(e){
+        e.preventDefault();
+        console.log("submit triggered");
+        const isTitleValid = validateTitle();
+        const isAuthorValid = validateAuthor();
+        const arePagesValid = validatePages();
+
+        if(!isTitleValid || !isAuthorValid || !arePagesValid){
+            console.log("validation failed");
+            return;
+        }
+
+        dialog.close("submit");
     })
 
     dialog.addEventListener('close', () =>{
